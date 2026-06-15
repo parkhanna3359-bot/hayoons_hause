@@ -1,0 +1,127 @@
+# ===================================================
+# 🏠 하윤이네 자산 정보
+# 금액 단위: 원(KRW)
+# 이 파일을 직접 수정해서 자산 현황을 업데이트하세요
+# ===================================================
+
+last_updated: "2026-06-15"
+
+# ───────────────────────────────────────────────────
+# 부동산
+# ───────────────────────────────────────────────────
+real_estate:
+  - name: "거주 아파트"
+    type: "아파트"
+    location: "서울"
+    purchase_year: 2022
+    purchase_price: 500000000      # 매수가 5억
+    current_value: 620000000       # 현재 시세 6.2억
+    mortgage_remaining: 180000000  # 잔여 주택담보대출 1.8억
+    mortgage_rate: 3.9             # 금리 3.9%
+    monthly_payment: 850000        # 월 원리금 상환액
+    is_primary_residence: true     # 1세대 1주택 여부
+
+# ───────────────────────────────────────────────────
+# 금융 자산
+# ───────────────────────────────────────────────────
+financial_assets:
+
+  # 예금 / 적금
+  bank_deposits:
+    - name: "정기예금"
+      bank: "국민은행"
+      amount: 30000000             # 3천만원
+      interest_rate: 3.7
+      maturity: "2026-12-15"
+    - name: "정기적금"
+      bank: "카카오뱅크"
+      amount: 6000000              # 누적액 (원금)
+      monthly_deposit: 500000      # 월 납입 50만원
+      interest_rate: 4.2
+      maturity: "2027-06-30"
+
+  # 직접 주식 (KRX 종목코드)
+  stocks:
+    - ticker: "005930"
+      name: "삼성전자"
+      shares: 10
+      avg_buy_price: 62000         # 평균 매수가
+    - ticker: "035720"
+      name: "카카오"
+      shares: 5
+      avg_buy_price: 45000
+
+  # 펀드 / ETF
+  funds:
+    - name: "KODEX 200"
+      ticker: "069500"
+      amount: 8000000
+    - name: "TIGER 미국S&P500"
+      ticker: "360750"
+      amount: 5000000
+
+  # 연금 (세액공제 핵심)
+  pension:
+    - name: "연금저축펀드"
+      provider: "미래에셋"
+      amount: 18000000
+      annual_contribution: 4000000  # 연 400만원 납입
+      tax_deduction_rate: 16.5      # 세액공제율 16.5%
+    - name: "IRP"
+      provider: "신한은행"
+      amount: 9000000
+      annual_contribution: 3000000  # 연 300만원 납입
+      tax_deduction_rate: 16.5
+
+  # ISA (비과세 계좌)
+  isa:
+    - name: "중개형 ISA"
+      provider: "토스증권"
+      amount: 7000000
+      annual_limit: 20000000        # 연간 납입한도 2천만원
+      annual_contribution: 5000000  # 올해 납입액
+      type: "중개형"                # 일반형/서민형/중개형
+
+  # 보험
+  insurance:
+    - name: "종신보험"
+      company: "삼성생명"
+      monthly_premium: 180000
+      surrender_value: 6500000      # 현재 해지환급금
+      purpose: "사망보장"
+
+# ───────────────────────────────────────────────────
+# 기타 부채
+# ───────────────────────────────────────────────────
+other_debts:
+  - name: "신용대출"
+    bank: "케이뱅크"
+    amount: 8000000                 # 잔여 원금
+    interest_rate: 5.8
+    monthly_payment: 250000
+
+# ───────────────────────────────────────────────────
+# 월 수입 / 지출 (현금흐름)
+# ───────────────────────────────────────────────────
+monthly_cashflow:
+  income:
+    salary: 4800000                 # 세후 급여
+    side_income: 0                  # 부업 수입
+    rental_income: 0                # 임대 수입
+    other: 0
+
+  expenses:
+    mortgage_payment: 850000        # 주택 대출 상환
+    credit_loan_payment: 250000     # 신용대출 상환
+    pension_savings: 583000         # 연금저축 월 납입 (700만/12)
+    isa_deposit: 416000             # ISA 월 납입 (500만/12)
+    savings: 500000                 # 적금
+    food: 700000                    # 식비
+    transport: 200000               # 교통비
+    education: 300000               # 교육비
+    insurance_premium: 180000       # 보험료
+    utility: 150000                 # 공과금
+    entertainment: 200000           # 여가/문화
+    health: 100000                  # 의료/건강
+    clothing: 100000                # 의류
+    other: 200000                   # 기타 생활비

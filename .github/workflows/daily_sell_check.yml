@@ -1,0 +1,45 @@
+name: 🚨 매도 시점 모니터링
+
+on:
+  schedule:
+    # 평일(월~금) 오전 9시 KST (= UTC 0시) — 장 시작 직전
+    - cron: '0 0 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: write
+
+jobs:
+  sell-check:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      TZ: Asia/Seoul
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 매도 신호 점검
+        run: python src/sell_checker.py
+
+      - name: 포트폴리오 업데이트 커밋
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/portfolio.json || true
+          git diff --staged --quiet || git commit -m "chore: 매도 점검 후 포트폴리오 업데이트 [skip ci]"
+          git push origin HEAD || true

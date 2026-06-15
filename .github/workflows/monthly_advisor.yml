@@ -1,0 +1,46 @@
+name: 📈 월간 주식 추천
+
+on:
+  schedule:
+    # 매월 1일 오전 9시 KST (= UTC 0시)
+    - cron: '0 0 1 * *'
+  workflow_dispatch:  # 수동 실행 지원
+
+permissions:
+  issues: write
+  contents: write
+
+jobs:
+  monthly-advisor:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      TZ: Asia/Seoul
+    timeout-minutes: 30  # 전종목 분석에 최대 30분 허용
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 월간 주식 추천 분석
+        run: python src/monthly_advisor.py
+
+      - name: 포트폴리오 & 리포트 커밋
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/portfolio.json reports/ || true
+          git diff --staged --quiet || git commit -m "chore: 월간 주식 추천 & 포트폴리오 업데이트 [skip ci]"
+          git push origin HEAD || true
