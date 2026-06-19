@@ -1,0 +1,45 @@
+name: 📊 주간 재무 리포트
+
+on:
+  schedule:
+    # 매주 월요일 오전 9시 KST (= UTC 0시)
+    - cron: '0 0 * * 1'
+  workflow_dispatch:  # 수동 실행 지원
+
+permissions:
+  issues: write
+  contents: write
+
+jobs:
+  weekly-report:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      TZ: Asia/Seoul
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 패키지 설치
+        run: pip install -r requirements.txt
+
+      - name: 주간 재무 리포트 생성
+        run: python src/weekly_report.py
+
+      - name: 리포트 파일 커밋 (변경 시)
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add reports/ || true
+          git diff --staged --quiet || git commit -m "chore: 주간 재무 리포트 자동 저장 [skip ci]"
+          git push origin HEAD || true
